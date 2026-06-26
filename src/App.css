@@ -765,27 +765,50 @@ textarea:focus,
     overflow: auto;
   }
 
+  main::before {
+    background-size: 34px 34px;
+    opacity: 0.72;
+  }
+
+  main::after {
+    height: 26%;
+    filter: blur(28px);
+  }
+
   .workspace {
     grid-template-columns: 1fr;
-    padding: 20px;
+    gap: 16px;
+    min-height: auto;
+    padding: 18px;
   }
 
   .summary-panel {
     min-height: auto;
+    justify-content: flex-start;
+    gap: 18px;
   }
 
   .summary-panel,
   .payment-panel {
-    padding: 24px;
+    padding: 22px;
   }
 
   h1 {
-    font-size: 40px;
+    max-width: 520px;
+    margin-bottom: 12px;
+    font-size: 42px;
+    line-height: 1;
+  }
+
+  .intro {
+    margin-bottom: 0;
+    font-size: 17px;
+    line-height: 1.45;
   }
 
   .logo-stage {
-    width: min(100%, 420px);
-    margin-block: 8px;
+    width: min(100%, 380px);
+    margin-block: 0;
   }
 
   .signal-ring span {
@@ -795,72 +818,201 @@ textarea:focus,
 
   .code-rail {
     bottom: 1%;
-    width: min(96%, 380px);
+    width: min(96%, 360px);
     font-size: 10px;
   }
 
-  .metric-grid,
+  .metric-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-top: 4px;
+  }
+
+  .metric-grid div {
+    min-height: 74px;
+    padding: 12px;
+  }
+
+  .metric-grid strong {
+    font-size: 17px;
+  }
+
   .package-grid,
   .field-grid {
     grid-template-columns: 1fr;
   }
 
+  .payment-panel {
+    gap: 16px;
+  }
+
   .package-card {
-    min-height: 96px;
+    min-height: 88px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+  }
+
+  .package-card strong {
+    grid-row: span 2;
+    font-size: 24px;
   }
 }
 
-@media (max-width: 520px) {
-  .brand-row {
-    align-items: flex-start;
+@media (max-width: 620px) {
+  .workspace {
+    padding: 10px;
   }
 
-  .panel-heading {
-    flex-direction: column;
+  .summary-panel,
+  .payment-panel {
+    padding: 16px;
+    box-shadow: 0 18px 46px rgba(0, 0, 0, 0.34);
+  }
+
+  .summary-panel {
+    gap: 14px;
+  }
+
+  .brand-row {
+    align-items: center;
+  }
+
+  .brand-row img {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand-row span {
+    font-size: 16px;
+  }
+
+  .brand-row strong {
+    font-size: 11px;
   }
 
   h1 {
     font-size: 34px;
   }
 
-  .workspace {
-    padding: 14px;
+  h2 {
+    font-size: 25px;
   }
 
-  .summary-panel,
-  .payment-panel {
-    padding: 18px;
+  .eyebrow {
+    margin-bottom: 8px;
   }
 
   .logo-stage {
-    aspect-ratio: 1 / 0.72;
+    width: min(100%, 300px);
+    aspect-ratio: 1 / 0.66;
   }
 
   .signal-ring span:nth-child(1),
-  .signal-ring span:nth-child(3) {
-    display: none;
-  }
-
-  .signal-ring span:nth-child(2) {
-    top: 6%;
-    right: 3%;
-  }
-
-  .signal-ring span:nth-child(4) {
-    left: 3%;
-    bottom: 12%;
-  }
-
+  .signal-ring span:nth-child(3),
   .code-rail {
     display: none;
   }
 
+  .signal-ring span:nth-child(2) {
+    top: 4%;
+    right: 2%;
+  }
+
+  .signal-ring span:nth-child(4) {
+    left: 2%;
+    bottom: 9%;
+  }
+
+  .metric-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .metric-grid div {
+    min-height: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+  }
+
+  .metric-grid span {
+    margin-bottom: 0;
+  }
+
+  .metric-grid strong {
+    text-align: right;
+  }
+
+  .panel-heading {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .secure-pill {
+    align-self: flex-start;
+  }
+
+  label {
+    gap: 8px;
+  }
+
+  input {
+    min-height: 54px;
+  }
+
+  textarea {
+    min-height: 92px;
+  }
+
+  .included-list span {
+    padding: 7px 9px;
+    font-size: 12px;
+  }
+
+  .checkout-button {
+    min-height: 58px;
+    position: sticky;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    z-index: 3;
+  }
+
   .success-modal {
-    padding: 28px 20px;
+    padding: 28px 18px;
   }
 
   .success-modal h2 {
     font-size: 28px;
+  }
+}
+
+@media (max-width: 390px) {
+  .workspace {
+    padding: 8px;
+  }
+
+  .summary-panel,
+  .payment-panel {
+    padding: 14px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .intro {
+    font-size: 16px;
+  }
+
+  .package-card {
+    min-height: 82px;
+    padding: 12px;
+  }
+
+  .package-card strong {
+    font-size: 21px;
   }
 }
 
